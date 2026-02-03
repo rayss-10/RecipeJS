@@ -90,3 +90,49 @@ const renderRecipes = (recipesArray) => {
 
 // ===== Initialize App =====
 renderRecipes(recipes);
+
+let currentFilter = "all";
+let currentSort = null;
+const filterRecipes = (recipesArray, filter) => {
+    if (filter === "easy" || filter === "medium" || filter === "hard") {
+        return recipesArray.filter(recipe => recipe.difficulty === filter);
+    }
+
+    if (filter === "quick") {
+        return recipesArray.filter(recipe => recipe.time < 30);
+    }
+
+    return recipesArray; // "all"
+};
+const sortRecipes = (recipesArray, sortType) => {
+    if (sortType === "name") {
+        return [...recipesArray].sort((a, b) =>
+            a.title.localeCompare(b.title)
+        );
+    }
+
+    if (sortType === "time") {
+        return [...recipesArray].sort((a, b) => a.time - b.time);
+    }
+
+    return recipesArray;
+};
+const updateDisplay = () => {
+    let result = filterRecipes(recipes, currentFilter);
+    result = sortRecipes(result, currentSort);
+    renderRecipes(result);
+};
+document.querySelectorAll("[data-filter]").forEach(button => {
+    button.addEventListener("click", () => {
+        currentFilter = button.dataset.filter;
+        updateDisplay();
+    });
+});
+
+document.querySelectorAll("[data-sort]").forEach(button => {
+    button.addEventListener("click", () => {
+        currentSort = button.dataset.sort;
+        updateDisplay();
+    });
+});
+updateDisplay();
