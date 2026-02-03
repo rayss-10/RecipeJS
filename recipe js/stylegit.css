@@ -97,3 +97,24 @@ main {
     background: #f8d7da;
     color: #721c24 ;
 }
+.controls {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    gap: 1rem;
+}
+
+.controls button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    background: #667eea;
+    color: white;
+    font-weight: bold;
+}
+
+.controls button:hover {
+    opacity: 0.85;
+}
