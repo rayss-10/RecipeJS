@@ -118,3 +118,23 @@ main {
 .controls button:hover {
     opacity: 0.85;
 }
+/* ============================= */
+/* Assignment 3: Expandable Sections */
+/* ============================= */
+
+.recipe-card button {
+    margin-top: 0.5rem;
+}
+
+.hidden {
+    display: none;
+}
+
+.ingredients,
+.steps {
+    margin-top: 1rem;
+}
+
+.steps ol {
+    margin-left: 1.25rem;
+}
